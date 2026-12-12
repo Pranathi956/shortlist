@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <h1>Screen 500 applicants without reading 500 resumes.</h1>
+  <p class="lead">Tell Claude the role. It writes the test. You share one link. Candidates answer,
+  Claude marks the written answers, and you get a ranked shortlist.</p>
+  <p><a class="button" href="/signup">Start free</a> <a class="button ghost" href="/login">Try the demo</a></p>
+</section>
+<div class="grid">
+  <div class="card"><h3>1. Ask Claude</h3><p>"Make a 20 minute screening test for a frontend intern."</p></div>
+  <div class="card"><h3>2. Check and publish</h3><p>Edit any question or mark, then share the link.</p></div>
+  <div class="card"><h3>3. Get a shortlist</h3><p>"Grade the new answers." The leaderboard updates.</p></div>
+</div>
+<h2>Pricing (planned)</h2>
+<div class="grid">
+  <div class="card"><h3>Free</h3><p class="price">₹0</p><p>1 live test, 25 candidates a month.</p></div>
+  <div class="card"><h3>Team</h3><p class="price">₹999<small>/month</small></p><p>Unlimited tests, 1,000 candidates a month.</p></div>
+</div>
+<p class="muted">Early access: everything is free while we pilot.</p>
+{% endblock %}

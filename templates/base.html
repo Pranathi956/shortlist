@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shortlist{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Short<b>list</b></a>
+  {% block nav %}
+  <nav>
+    {% if user %}<a href="/dashboard">My tests</a><a href="/connect">Connect Claude</a><a href="/logout">Log out</a>
+    {% else %}<a href="/login">Log in</a><a class="button" href="/signup">Start free</a>{% endif %}
+  </nav>
+  {% endblock %}
+</header>
+<main>{% block body %}{% endblock %}</main>
+</body>
+</html>

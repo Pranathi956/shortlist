@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="row">
+  <h1>{{ test.title }} <span class="tag {{ test.status }}">{{ test.status }}</span></h1>
+  <a href="/tests/{{ test.id }}/results">Leaderboard →</a>
+</div>
+{% if saved %}<p class="ok">Saved.</p>{% endif %}
+<div class="card">
+  {% if test.status == "live" %}
+    <p>Candidate link: <a href="{{ link }}" target="_blank">{{ link }}</a></p>
+  {% else %}
+    <p>Candidates cannot open this test until you publish it.</p>
+  {% endif %}
+  <div class="actions">
+    {% if test.status != "live" %}
+    <form method="post" action="/tests/{{ test.id }}/publish"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Publish</button></form>
+    {% else %}
+    <form method="post" action="/tests/{{ test.id }}/close"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="ghost">Close test</button></form>
+    {% endif %}
+    <form method="post" action="/tests/{{ test.id }}/duplicate"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="ghost">Duplicate</button></form>
+    <form method="post" action="/tests/{{ test.id }}/delete" onsubmit="return confirm('Delete this test and all its answers?')"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="ghost danger">Delete</button></form>
+  </div>
+</div>
+
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="count" value="{{ test.questions | length }}">
+  <button name="action" value="save" hidden></button>
+  <div class="card">
+    <label>Title <input name="title" value="{{ test.title }}" required></label>
+    <label>Role <input name="role" value="{{ test.role }}" required></label>
+    <label>Message to candidates <textarea name="intro">{{ test.intro }}</textarea></label>
+    <label>Time limit (minutes) <input type="number" name="time_limit" value="{{ test.time_limit }}" min="1" max="240" {{ "disabled" if locked }}></label>
+  </div>
+  {% if locked %}<p class="muted">Candidates have started, so questions are locked. Duplicate the test to change them.</p>{% endif %}
+  {% for q in test.questions %}
+  {% set i = loop.index0 %}
+  <fieldset class="card" {{ "disabled" if locked }}>
+    <legend>Question {{ loop.index }} · {{ "Multiple choice" if q.type == "mcq" else "Written" }}</legend>
+    <input type="hidden" name="type_{{ i }}" value="{{ q.type }}">
+    <label>Question <textarea name="prompt_{{ i }}">{{ q.prompt }}</textarea></label>
+    <label>Points <input type="number" name="points_{{ i }}" value="{{ q.points }}" min="1" max="100"></label>
+    {% if q.type == "mcq" %}
+      <label>Options (one per line) <textarea name="options_{{ i }}" rows="{{ q.options | length + 1 }}">{{ q.options | join("\n") }}</textarea></label>
+      <label>Correct option number <input type="number" name="correct_{{ i }}" value="{{ q.correct_option + 1 }}" min="1" max="8"></label>
+    {% else %}
+      <label>Marking rubric (candidates never see this) <textarea name="rubric_{{ i }}">{{ q.rubric }}</textarea></label>
+    {% endif %}
+    <label class="inline"><input type="checkbox" name="remove_{{ i }}"> Remove this question on save</label>
+  </fieldset>
+  {% endfor %}
+  <div class="actions">
+    <button name="action" value="save">Save changes</button>
+    {% if not locked %}
+    <button class="ghost" name="action" value="add_mcq">Save + add multiple choice</button>
+    <button class="ghost" name="action" value="add_written">Save + add written</button>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}

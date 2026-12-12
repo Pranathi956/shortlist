@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="row"><h1>{{ sub.name }}: {{ sub.score.earned }}/{{ sub.score.total }}</h1><a href="/tests/{{ test.id }}/results">← Leaderboard</a></div>
+<p class="muted">{{ sub.email }}</p>
+{% if sub.summary %}<div class="card">{{ sub.summary }}</div>{% endif %}
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% for r in sub.score.rows %}
+  <div class="card">
+    <h3>Q{{ r.number }}. {{ r.question.prompt }}</h3>
+    <p class="answer">{% if r.question.type == "mcq" %}{{ r.question.options[r.answer | int] if r.answer else "(no answer)" }}
+      <br><span class="muted">Correct: {{ r.question.options[r.question.correct_option] }}</span>
+      {% else %}{{ r.answer or "(no answer)" }}{% endif %}</p>
+    {% if r.feedback %}<p class="muted">{{ r.graded_by }}: {{ r.feedback }}</p>{% endif %}
+    <label>Points out of {{ r.question.points }}
+      <input type="number" name="points_{{ r.number }}" min="0" max="{{ r.question.points }}" value="{{ r.points if r.points is not none else '' }}"></label>
+  </div>
+  {% endfor %}
+  <button>Save my marks</button>
+</form>
+{% endblock %}

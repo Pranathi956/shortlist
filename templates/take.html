@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ test.title }}{% endblock %}
+{% block nav %}{% endblock %}
+{% block body %}
+<div class="timer">Time left: <b id="clock"></b></div>
+<h1>{{ test.title }}</h1>
+<form method="post" id="exam">
+  {% for q in test.questions %}
+  <fieldset class="card">
+    <legend>Question {{ loop.index }} · {{ q.points }} points</legend>
+    <p class="answer">{{ q.prompt }}</p>
+    {% if q.type == "mcq" %}
+      {% set n = loop.index %}
+      {% for option in q.options %}
+      <label class="inline"><input type="radio" name="q{{ n }}" value="{{ loop.index0 }}"> {{ option }}</label>
+      {% endfor %}
+    {% else %}
+      <textarea name="q{{ loop.index }}" rows="6" maxlength="5000"></textarea>
+    {% endif %}
+  </fieldset>
+  {% endfor %}
+  <button>Submit answers</button>
+</form>
+<script>
+  let left = {{ seconds_left }};
+  const clock = document.getElementById("clock"), form = document.getElementById("exam");
+  function tick() {
+    clock.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+    if (left <= 0) { clearInterval(timer); form.submit(); }
+    left--;
+  }
+  const timer = setInterval(tick, 1000);
+  tick();
+</script>
+{% endblock %}

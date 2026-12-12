@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Connect Claude</h1>
+<div class="card">
+  <p>Your private MCP link. Treat it like a password.</p>
+  <pre id="url">{{ mcp_url }}</pre>
+  <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('url').textContent)">Copy link</button>
+  <ol>
+    <li>Open claude.ai and go to <b>Customize → Connectors</b>.</li>
+    <li>Choose <b>Add</b>, then <b>Add custom connector</b>.</li>
+    <li>Name it <b>Shortlist</b>, paste the link, choose no authentication if asked, and add it.</li>
+    <li>In a new chat, check Shortlist is switched on, then ask:
+      <pre>Using Shortlist, create a 15 minute screening test for a Python intern.</pre></li>
+  </ol>
+  <p class="muted">Claude Free allows one custom connector. A localhost link will not work: Claude must reach it over the internet.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<form method="post" class="card narrow">
+  <h2>{{ "Create account" if mode == "signup" else "Log in" }}</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <label>Email <input type="email" name="email" required></label>
+  <label>Password <input type="password" name="password" required></label>
+  <button>{{ "Sign up" if mode == "signup" else "Log in" }}</button>
+  {% if mode == "login" %}
+  <p class="muted">Demo account: <code>{{ demo_email }}</code> / <code>{{ demo_password }}</code></p>
+  {% endif %}
+</form>
+{% endblock %}

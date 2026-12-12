@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>My tests</h1>
+{% if not tests %}
+<div class="card">
+  <p>No tests yet. <a href="/connect">Connect Claude</a>, then ask:</p>
+  <pre>Using Shortlist, create a 20 minute screening test for a frontend intern
+with 4 multiple choice and 2 written questions.</pre>
+  <p>Refresh this page afterwards.</p>
+</div>
+{% else %}
+<table>
+  <tr><th>Test</th><th>Status</th><th>Candidates</th><th></th></tr>
+  {% for t in tests %}
+  <tr>
+    <td><a href="/tests/{{ t.id }}">{{ t.title }}</a><br><span class="muted">{{ t.role }} · {{ t.created_at | when }}</span></td>
+    <td><span class="tag {{ t.status }}">{{ t.status }}</span></td>
+    <td>{{ t.candidates }}</td>
+    <td><a href="/tests/{{ t.id }}/results">Leaderboard</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

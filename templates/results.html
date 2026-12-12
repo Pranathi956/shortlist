@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="row"><h1>Leaderboard: {{ test.title }}</h1><a href="/tests/{{ test.id }}">← Edit test</a></div>
+{% if test.status == "live" %}<p>Candidate link: <a href="{{ link }}" target="_blank">{{ link }}</a></p>{% endif %}
+{% if subs | selectattr("score.pending") | list %}
+<div class="card">Written answers are waiting. Ask Claude:
+  <pre>Using Shortlist, grade the new answers for "{{ test.title }}" and show me the top 3.</pre></div>
+{% endif %}
+{% if subs %}
+<table>
+  <tr><th>#</th><th>Candidate</th><th>Score</th><th>Time</th><th>Claude's summary</th></tr>
+  {% for s in subs %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td><a href="/submissions/{{ s.id }}">{{ s.name }}</a><br><span class="muted">{{ s.email }}</span></td>
+    <td><b>{{ s.score.earned }}/{{ s.score.total }}</b>{% if s.score.pending %}<br><span class="tag draft">{{ s.score.pending }} to grade</span>{% endif %}</td>
+    <td>{{ s.minutes }} min{% if s.late %} <span class="tag closed">late</span>{% endif %}</td>
+    <td>{{ s.summary }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p><a class="button ghost" href="/tests/{{ test.id }}/export.csv">Download CSV</a></p>
+{% else %}<p class="muted">No submissions yet. Refresh after candidates finish.</p>{% endif %}
+{% endblock %}

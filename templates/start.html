@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ test.title }}{% endblock %}
+{% block nav %}{% endblock %}
+{% block body %}
+<form method="post" class="card narrow">
+  <h2>{{ test.title }}</h2>
+  <p>{{ test.intro }}</p>
+  <p class="muted">{{ test.questions | length }} questions · {{ test.time_limit }} minutes · one attempt. The timer starts when you press Start.
+  Your name, email and answers are shared with the hiring team, who may use AI to help mark them.</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <label>Full name <input name="name" required maxlength="100"></label>
+  <label>Email <input type="email" name="email" required></label>
+  <button>Start test</button>
+</form>
+{% endblock %}
